@@ -238,7 +238,7 @@ async function provision(root, appExe, pnpm) {
   }, null, 2));
   const profilePkg = {
     name: 'dsh-profile-desktop', private: true, dependencies: {},
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-desktop-host', '@nanmicoder/dsh-agent-teams'] } },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-desktop-host', '@thanhtrung14j/dsh-agent-teams'] } },
   };
   writeFileSync(join(profile, 'package.json'), JSON.stringify(profilePkg, null, 2));
   writeFileSync(join(profile, 'cordis.yml'), '# Disposable profile for AgentTeams template draft regression\n[]\n');
@@ -246,7 +246,7 @@ async function provision(root, appExe, pnpm) {
   if (!existsSync(pnpm)) throw new Error('Bundled pnpm not found at ' + pnpm);
   const spec = 'file:' + REPO.replace(/\\/g, '/');
   run(process.execPath, [pnpm, 'add', '--ignore-scripts', '--offline', spec], { cwd: profile, env: { ...scrubbedEnv(), npm_config_update_notifier: 'false' } });
-  const installed = join(profile, 'node_modules', '@nanmicoder', 'dsh-agent-teams');
+  const installed = join(profile, 'node_modules', '@thanhtrung14j', 'dsh-agent-teams');
   const storePath = join(home, 'agent-teams', 'templates.json');
   const seeded = JSON.stringify({ schemaVersion: 1, templates: [FIXTURE_TEMPLATE] }, null, 2) + '\n';
   writeFileSync(storePath, seeded, 'utf8');

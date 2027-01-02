@@ -39,7 +39,7 @@ export function findStaleVersionReferences(markdown, version, known) {
 }
 
 export function findPinnedInstallVersions(markdown) {
-  return [...markdown.matchAll(/@nanmicoder\/dsh-agent-teams@([0-9A-Za-z.-]+)/g)].map(match => match[1])
+  return [...markdown.matchAll(/@thanhtrung14j\/dsh-agent-teams@([0-9A-Za-z.-]+)/g)].map(match => match[1])
 }
 
 export function extractH2Headings(markdown) {
@@ -58,10 +58,10 @@ export function extractH2Headings(markdown) {
 }
 
 export function findUnpinnedInstallSpecs(markdown) {
-  // Ignore URLs such as npmjs.com/package/@nanmicoder/dsh-agent-teams or badge links.
+  // Ignore URLs such as npmjs.com/package/@thanhtrung14j/dsh-agent-teams or badge links.
   const withoutUrls = markdown.replace(/https?:\/\/[^\s)"'<>]+/g, '')
   const specs = []
-  for (const match of withoutUrls.matchAll(/@nanmicoder\/dsh-agent-teams(?:@([0-9A-Za-z.-]+))?/g)) {
+  for (const match of withoutUrls.matchAll(/@thanhtrung14j\/dsh-agent-teams(?:@([0-9A-Za-z.-]+))?/g)) {
     const [full, spec] = match
     if (spec === undefined || spec === 'latest') {
       specs.push(full)
@@ -79,7 +79,7 @@ export function checkReadmeVersions({ version, known, files }) {
     for (const pinned of findPinnedInstallVersions(markdown)) {
       // The stable channel requests an update without pinning a numeric version.
       if (pinned !== version && pinned !== 'latest') {
-        problems.push(`${name} pins @nanmicoder/dsh-agent-teams@${pinned} but the package is ${version}`)
+        problems.push(`${name} pins @thanhtrung14j/dsh-agent-teams@${pinned} but the package is ${version}`)
       }
     }
   }

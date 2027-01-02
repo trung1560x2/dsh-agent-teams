@@ -51,8 +51,8 @@ export function inspectInstallation(hostRoot, profileRoot, support = policy) {
   walk(hostPath)
   let plugin
   if (profileRoot) {
-    const path = locatePackage('@nanmicoder/dsh-agent-teams', resolve(profileRoot))
-    if (!path) missing.push('@nanmicoder/dsh-agent-teams (profile)')
+    const path = locatePackage('@thanhtrung14j/dsh-agent-teams', resolve(profileRoot))
+    if (!path) missing.push('@thanhtrung14j/dsh-agent-teams (profile)')
     else {
       const pkg = manifest(path)
       plugin = { version: pkg.version, path: dirname(path) }
@@ -101,7 +101,7 @@ export function inspectInstallation(hostRoot, profileRoot, support = policy) {
     limits: [
       'Checks files resolved from the supplied roots; does not identify the running process or prove plugin behavior.',
       ...(sourceCandidate ? [`Host ${host.version} is pre-adapted against source ${sourceCandidate.commit}; this inspection does not verify that the installed release matches that source.`] : []),
-      ...(!tested && !sourceCandidate && installable ? [`Host ${host.version} is allowed but not in this release's tested matrix; report failures at https://github.com/NanmiCoder/dsh-agent-teams/issues.`] : []),
+      ...(!tested && !sourceCandidate && installable ? [`Host ${host.version} is allowed but not in this release's tested matrix; report failures at https://github.com/trung1560x2/dsh-agent-teams/issues.`] : []),
     ],
   }
 }

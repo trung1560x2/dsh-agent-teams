@@ -33,10 +33,10 @@ try {
   const workspace = join(work, 'workspace')
   const tracePath = join(work, 'trace.jsonl')
 
-  mkdirSync(join(profile, 'node_modules', '@nanmicoder'), { recursive: true })
+  mkdirSync(join(profile, 'node_modules', '@thanhtrung14j'), { recursive: true })
   mkdirSync(workspace, { recursive: true })
   linkDir(dshScopeDir, join(profile, 'node_modules', '@deepseek-ai'))
-  linkDir(ROOT, join(profile, 'node_modules', '@nanmicoder', 'dsh-agent-teams'))
+  linkDir(ROOT, join(profile, 'node_modules', '@thanhtrung14j', 'dsh-agent-teams'))
 
   const hasAuthToken = existsSync(join(dshScopeDir, 'dsh-host-authentication-token', 'package.json'))
   const hasCompactionBasic = existsSync(join(dshScopeDir, 'dsh-compaction-basic', 'package.json'))
@@ -47,7 +47,7 @@ try {
     type: 'module',
     dsh: {
       profile: {
-        bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless', '@nanmicoder/dsh-agent-teams'],
+        bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless', '@thanhtrung14j/dsh-agent-teams'],
         patchReload: 'startup',
       },
     },

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AgentTeams",
-    "description": "Multi-agent team collaboration: turn one session into a captain-led team with dependent tasks, direct messaging, mid-flight pause/resume, model switching, and a native workspace monitor.",
+    "description": "Maintained AgentTeams fork for DeepSeek Harness: captain-led multi-agent teams with dependent tasks, direct messaging, pause/resume, Vietnamese-first GUI, and opt-in durable controls.",
     "detail": "README.md"
   }
 }

@@ -11,7 +11,7 @@
  *
  * Only the LLM adapter is mocked; every DSH runtime service (agents, subagents,
  * sessions, projections, compaction-basic, webserver, auth) and the built
- * `@nanmicoder/dsh-agent-teams` plugin are real.
+ * `@thanhtrung14j/dsh-agent-teams` plugin are real.
  */
 import assert from 'node:assert/strict'
 import { appendFileSync, readFileSync } from 'node:fs'

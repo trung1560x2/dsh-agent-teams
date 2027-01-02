@@ -92,7 +92,7 @@ declare module '@deepseek-ai/dsh-llm' {
     }
 }
 /** Package identity a released plugin-wrapper source names on older hosts. */
-export declare const AGENT_TEAMS_PLUGIN_NAME = "@nanmicoder/dsh-agent-teams";
+export declare const AGENT_TEAMS_PLUGIN_NAME = "@thanhtrung14j/dsh-agent-teams";
 /**
  * First stored format generation whose migration edges admit producer-owned
  * source kinds. The released v2→v3 payload audit validates every message source
@@ -282,7 +282,7 @@ export declare function selectSubagentModel(runtime: Context['subagents'], child
 export declare function flushAgentSession(ctx: Context, session: Session): Promise<void>;
 /**
  * Whether upstream DSH's built-in `agent-team` mode (`ctx.agentTeams`) is
- * currently enabled on this root session alongside `@nanmicoder/dsh-agent-teams`.
+ * currently enabled on this root session alongside `@thanhtrung14j/dsh-agent-teams`.
  */
 export declare function isOfficialAgentTeamEnabled(ctx: Context, agent: Agent | undefined): boolean;
 export {};

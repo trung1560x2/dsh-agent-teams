@@ -15,10 +15,10 @@ import {
 const KNOWN = ['0.1.17', '0.1.19', '0.1.20']
 
 test('a README that still names an older plugin version is rejected', () => {
-  const markdown = 'Install with `dsh plugin add @nanmicoder/dsh-agent-teams@0.1.17`.'
+  const markdown = 'Install with `dsh plugin add @thanhtrung14j/dsh-agent-teams@0.1.17`.'
   const problems = checkReadmeVersions({ version: '0.1.20', known: KNOWN, files: { 'README.md': markdown } })
   assert.ok(
-    problems.includes('README.md pins @nanmicoder/dsh-agent-teams@0.1.17 but the package is 0.1.20'),
+    problems.includes('README.md pins @thanhtrung14j/dsh-agent-teams@0.1.17 but the package is 0.1.20'),
     `expected a pinned-install problem, got ${JSON.stringify(problems)}`
   )
 })
@@ -46,14 +46,14 @@ test('a shorter version does not match inside a longer prerelease', () => {
 })
 
 test('install commands are extracted regardless of version', () => {
-  const markdown = 'add --save-exact @nanmicoder/dsh-agent-teams@0.1.16 and @nanmicoder/dsh-agent-teams@0.1.20'
+  const markdown = 'add --save-exact @thanhtrung14j/dsh-agent-teams@0.1.16 and @thanhtrung14j/dsh-agent-teams@0.1.20'
   assert.deepEqual(findPinnedInstallVersions(markdown), ['0.1.16', '0.1.20'])
 })
 
 test('latest updates are allowed while stale pins and undeclared channels remain rejected', () => {
   const check = spec => checkReadmeVersions({
     version: '0.1.20', known: KNOWN,
-    files: { 'README.md': `dsh plugin add @nanmicoder/dsh-agent-teams@${spec}` },
+    files: { 'README.md': `dsh plugin add @thanhtrung14j/dsh-agent-teams@${spec}` },
   })
   assert.deepEqual(check('latest'), [])
   assert.ok(check('0.1.19').length > 0)
@@ -88,18 +88,18 @@ test('extractH2Headings ignores headings inside fenced code blocks', () => {
 
 test('unpinned npm specs are rejected while badge and package URLs are allowed', () => {
   const clean = [
-    '[![npm](https://img.shields.io/npm/v/@nanmicoder/dsh-agent-teams)](https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams)',
-    'dsh plugin --profile web add --save-exact @nanmicoder/dsh-agent-teams@0.1.32',
+    '[![npm](https://img.shields.io/npm/v/@thanhtrung14j/dsh-agent-teams)](https://www.npmjs.com/package/@thanhtrung14j/dsh-agent-teams)',
+    'dsh plugin --profile web add --save-exact @thanhtrung14j/dsh-agent-teams@0.1.32',
   ].join('\n')
   assert.deepEqual(findUnpinnedInstallSpecs(clean), [])
 
   const bad = [
-    'dsh plugin add @nanmicoder/dsh-agent-teams',
-    'dsh plugin add @nanmicoder/dsh-agent-teams@latest',
+    'dsh plugin add @thanhtrung14j/dsh-agent-teams',
+    'dsh plugin add @thanhtrung14j/dsh-agent-teams@latest',
   ].join('\n')
   assert.deepEqual(findUnpinnedInstallSpecs(bad), [
-    '@nanmicoder/dsh-agent-teams',
-    '@nanmicoder/dsh-agent-teams@latest',
+    '@thanhtrung14j/dsh-agent-teams',
+    '@thanhtrung14j/dsh-agent-teams@latest',
   ])
 })
 

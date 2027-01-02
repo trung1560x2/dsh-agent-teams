@@ -31,10 +31,10 @@ try {
   const profile = join(home, 'profiles', 'headless')
   const workspace = join(work, 'workspace')
   const tracePath = join(work, 'trace.jsonl')
-  mkdirSync(join(profile, 'node_modules', '@nanmicoder'), { recursive: true })
+  mkdirSync(join(profile, 'node_modules', '@thanhtrung14j'), { recursive: true })
   mkdirSync(workspace, { recursive: true })
   linkDir(dshScopeDir, join(profile, 'node_modules', '@deepseek-ai'))
-  linkDir(ROOT, join(profile, 'node_modules', '@nanmicoder', 'dsh-agent-teams'))
+  linkDir(ROOT, join(profile, 'node_modules', '@thanhtrung14j', 'dsh-agent-teams'))
   writeFileSync(join(profile, 'package.json'), JSON.stringify({
     name: 'cli-headless-smoke-profile', version: '0.0.0', private: true, type: 'module',
     dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless'] } },

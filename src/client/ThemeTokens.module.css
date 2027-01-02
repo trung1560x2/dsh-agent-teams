@@ -1,6 +1,6 @@
 /*
  * Theme A — Porcelain Mist Glass (清透冰雾玻璃)
- * Strictly scoped to `@nanmicoder/dsh-agent-teams` mount surfaces via `.porcelainScope`.
+ * Strictly scoped to `@thanhtrung14j/dsh-agent-teams` mount surfaces via `.porcelainScope`.
  * Zero `:global(body)` overrides, zero `--dsw-*` redefinitions, zero hardcoded hex colors:
  * every tint derives dynamically from DeepSeek Harness host `--dsw-alias-*` tokens so both
  * Light mode (Porcelain Mist Daylight) and Dark mode (Deep Frost Slate) stay crisp and native.

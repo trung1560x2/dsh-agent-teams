@@ -78,7 +78,7 @@ async function provision(root) {
   const wsId = '11111111-2222-4333-8444-555555555555', envId = '66666666-7777-4888-8999-aaaaaaaaaaaa';
   writeFileSync(join(home, 'storages', 'workspace.json'), JSON.stringify({ unit: { name: 'workspace', version: 3 }, global: { initialized: true, workspaceIds: [wsId], archivedSessionIds: [], pinnedSessionIds: [], defaultWorkspaceId: wsId }, tables: { workspaces: { [wsId]: { title: 't14-fixture-workspace', defaultEnvironmentId: envId, sessionIds: [], createdAt: now, updatedAt: now } }, environments: { [envId]: { resources: [{ kind: 'dir', path: workspace }], createdAt: now, updatedAt: now } } } }, null, 2));
   const baseBundles = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-desktop-host'];
-  const profilePkg = { name: 'dsh-profile-desktop', private: true, dependencies: {}, dsh: { profile: { bundles: [...baseBundles, '@nanmicoder/dsh-agent-teams'] } } };
+  const profilePkg = { name: 'dsh-profile-desktop', private: true, dependencies: {}, dsh: { profile: { bundles: [...baseBundles, '@thanhtrung14j/dsh-agent-teams'] } } };
   writeFileSync(join(profile, 'package.json'), JSON.stringify(profilePkg, null, 2));
   writeFileSync(join(profile, 'cordis.yml'), '# Disposable profile for AgentTeams Desktop E2E\\n[]\\n');
   writeFileSync(join(profile, 'pnpm-workspace.yaml'), 'packages:\n  - .\n\nnodeLinker: hoisted\nautoInstallPeers: false\n');
@@ -91,7 +91,7 @@ async function provision(root) {
     catch (second) { throw new Error('Unable to inject local compiled plugin into disposable profile: ' + first.message + ' / ' + second.message); } }
   } else { throw new Error('Bundled pnpm not found at ' + pnpm); }
   evidence.plugin.injection = injection;
-  const installed = join(profile, 'node_modules', '@nanmicoder', 'dsh-agent-teams');
+  const installed = join(profile, 'node_modules', '@thanhtrung14j', 'dsh-agent-teams');
   check('installed-copy-not-live-user-profile', existsSync(join(installed, 'lib', 'index.js')) && installed.startsWith(root), 'Disposable profile contains a copied compiled plugin package');
   evidence.plugin.installedEntrySha256 = sha256File(join(installed, 'lib', 'index.js'));
   evidence.plugin.installedFromLocalDirectory = true;

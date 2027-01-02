@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <sub>上游项目徽章——不代表本 fork 的包或发布。</sub><br>
-  <a href="https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@nanmicoder/dsh-agent-teams?style=flat-square&amp;color=5B4CF0" alt="上游 npm 版本"></a>
+  <sub>npm 包徽章属于本 fork；其余徽章用于致敬上游项目。</sub><br>
+  <a href="https://www.npmjs.com/package/@thanhtrung14j/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@thanhtrung14j/dsh-agent-teams?style=flat-square&amp;color=5B4CF0" alt="fork npm 版本"></a>
   <a href="https://dshfind.com/zh/plugins/NanmiCoder/dsh-agent-teams?ref=badge"><img src="https://img.shields.io/badge/%E7%94%B1%20dshfind-%E6%8E%A8%E8%8D%90-FFD700?style=flat-square" alt="由 dshfind 推荐"></a>
   <a href="https://dshfind.com/zh/plugins/NanmiCoder/dsh-agent-teams?ref=badge"><img src="https://dshfind.com/api/badge/NanmiCoder/dsh-agent-teams?lang=zh" alt="dshfind 评分"></a>
   <a href="https://dshfind.com/zh/plugins/NanmiCoder/dsh-agent-teams?ref=badge"><img src="https://dshfind.com/api/badge/NanmiCoder/dsh-agent-teams?metric=downloads&amp;lang=zh" alt="dshfind 下载量"></a>
@@ -17,7 +17,7 @@
 
 ## Fork 构建：DSH `0.4.1-alpha.1` 与 AgentTeams v0.5.0 预发布版
 
-这是 `trung1560x2/dsh-agent-teams` 的 fork。当前源码为面向 DSH `0.4.1-alpha.1`（预览版）的 AgentTeams **0.5.0，已在用户 fork 上发布为经过验证的 GitHub 预发布版**。不可变的 [v0.5.0 GitHub Release](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.5.0) 附带由已验证提交 `4e21067` 构建的原始 `nanmicoder-dsh-agent-teams-0.5.0.tgz` 与 `.sha256`，注解标签 `v0.5.0` 指向该提交。**这不是 npm 发布，也不是上游发布，发布工程没有将其安装到常规 Desktop 配置中**；npm 包与插件页“刷新”仍指向上游包。较早发布的 [v0.4.2 GitHub Release](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.4.2) 是已被取代的基线；v0.4.0 与 v0.4.1 从未发布，不得安装。本版本保留已恢复的全局 **Teams** 侧边栏入口、**AgentTeams** 输入框按钮、预览宿主兼容与可选的 v0.4 运维功能。v0.5.0 新增：经批准的团队生命周期与保留控制、全局搜索和向后兼容的团队升级；紧凑的越南语优先仪表板，可选语言与浅色/深色主题；直接人工监督，包括暂停/继续/停止、成员消息、依赖视图与干预；共享工作区、交付物、重放及建议性的运行报告/评分卡；带脱敏与冲突安全导入导出的版本化模板工作室；真正的无界面 CLI 与持久自动化队列和计划；区分估算与适配器所报实际值的用量报告、预测和预检；宿主密钥加固、紧急控制与证据核验；SQLite WAL、完整性锚点、OS 锁与受监督的后台恢复；以及需审批的本地 Git 与 GitHub 流程和隔离的冲突处理。实际值与建议性检查不会静默执行硬上限。状态与边界见 [FORK_NOTES.md](./FORK_NOTES.md)，变化与真实限制见 [v0.5.0 发布说明](./release-notes/v0.5.0.md)（越南语；不可变的打包时快照，其中“未发布”状态早于正式发布），打包与发布记录见 [t21 打包证据](./docs/v0.5.0-release-evidence.md) 与 [t23 发布证据](./docs/v0.5.0-publication-evidence.md)。
+这是 `trung1560x2/dsh-agent-teams` 维护的 fork，已在 npm 发布为 [`@thanhtrung14j/dsh-agent-teams@0.5.0`](https://www.npmjs.com/package/@thanhtrung14j/dsh-agent-teams)。它面向 DSH `0.4.1-alpha.1`（预览版），保留上游功能并包含本 fork 的修复。上游版权与致谢属于 NanmiCoder 及贡献者；这个带作用域的包是本 fork，并非上游发布，本 fork 也不使用上游的 `@nanmicoder/*` 作用域发布。v0.5.0 包含已恢复的全局 **Teams** 侧边栏入口和 **AgentTeams** 输入框按钮、预览宿主兼容、经批准的团队生命周期与保留控制、紧凑的越南语优先仪表板、直接人工监督、共享工作区与报告、版本化模板、无界面 CLI 与持久自动化、区分估算与适配器所报实际值的用量报告、紧急控制与证据核验、SQLite WAL 与操作系统锁，以及需审批的 Git 流程。建议性检查不会静默执行硬性支出上限。行为与限制见 [FORK_NOTES.md](./FORK_NOTES.md) 与 [v0.5.0 发布说明](./release-notes/v0.5.0.md)，原始 GitHub 预发布记录见 [v0.5.0 发布证据](./docs/v0.5.0-publication-evidence.md)。
 
 <a id="v041-可靠性更新"></a><a id="v042-可靠性更新"></a>
 
@@ -35,7 +35,7 @@
 
 ## 安装此 fork 构建
 
-**v0.5.0 已在用户 fork 上发布为 GitHub 预发布版。** 从 [v0.5.0 GitHub Release](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.5.0) 下载 `nanmicoder-dsh-agent-teams-0.5.0.tgz` 与匹配的 `.sha256`；归档为 **7,732,843 字节**，SHA-256 为 `6269dceb10374dd91fcf9311c28d046d6b277bb65b0172357f153ecf23f48294`。它没有发布到 npm，上游 npm 精确版本或插件页“刷新”不会安装它。发布工程没有将该归档安装到常规 Desktop 配置；在那里安装是需要用户另行授权的步骤。[v0.4.2 GitHub Release](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.4.2) 是已被本版本取代的较早发布基线。v0.4.0 与 v0.4.1 从未发布，其归档与提交不得安装。fork 目标宿主为 DSH `0.4.1-alpha.1`（预览版）；证据与边界见 [FORK_NOTES.md](./FORK_NOTES.md)、[v0.5.0 发布说明](./release-notes/v0.5.0.md)、[t23 发布证据](./docs/v0.5.0-publication-evidence.md) 与已发布的 [v0.4.2 验证证据](./docs/v0.4.2-verification-evidence.md)。
+**从 npm 安装：** `dsh plugin --profile <profile> add @thanhtrung14j/dsh-agent-teams@0.5.0`（将 `<profile>` 替换为目标 DSH 配置）。由于上游 npm 作用域属于 NanmiCoder，本包使用 fork 维护者的 npm 作用域。原始 [v0.5.0 GitHub 预发布版](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.5.0) 的归档仍是改名前构建的不可变历史资产，并非 npm 注册表产物。本 fork 面向 DSH `0.4.1-alpha.1`（预览版）；测试与限制见 [FORK_NOTES.md](./FORK_NOTES.md)、[v0.5.0 发布说明](./release-notes/v0.5.0.md)、[t23 发布证据](./docs/v0.5.0-publication-evidence.md) 与 [v0.4.2 验证证据](./docs/v0.4.2-verification-evidence.md)。
 
 ### 从源码或本地候选包构建
 
