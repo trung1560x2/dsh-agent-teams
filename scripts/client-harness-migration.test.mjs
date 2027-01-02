@@ -8,7 +8,7 @@ import { toolResultFailed, teamCardsForTurn } from '../lib/client/agent-teams-ca
 
 // In isolated clients the factory's document is not the renderer's document.
 // Load the shipped bundle so a regression in the CSS build also fails this test.
-function loadClient(modules) {
+function loadClient(modules, { locale = {} } = {}) {
   let entry
   const tags = new Set()
   const slots = []
@@ -30,7 +30,7 @@ function loadClient(modules) {
   const ctx = {
     get: key => key === 'modules' ? modules : undefined,
     effect: setup => disposers.push(setup()),
-    locale: { register: () => noop, bind: () => key => key, getSnapshot: () => ({ active: 'vi' }), subscribe: () => noop },
+    locale: { register: () => noop, bind: () => key => key, getSnapshot: () => ({ active: 'vi' }), subscribe: () => noop, ...locale },
     sessions: { list: { subscribe: () => noop, getSnapshot: () => ({ current: undefined, byId: {}, ids: [] }) } },
     inject: (_, setup) => setup(ctx),
     sidebarRight: {},
@@ -74,6 +74,35 @@ test('Harness renders every CSS module from metadata without touching the isolat
   assert.deepEqual(panels, ['agent-teams-console', null])
   assert.deepEqual(sources.map(source => source.id), ['agent-teams'])
   dispose()
+})
+
+test('an existing Vietnamese locale from another plugin does not abort AgentTeams activation', () => {
+  const existing = [
+    { locales: [{ id: 'en', label: 'English' }, { id: 'vi', label: 'Tiếng Việt' }], addLanguage() { throw new Error('duplicate should not be called') }, snapshot: { active: 'vi', locales: [{ id: 'en' }, { id: 'vi' }] } },
+    { locales: [{ id: 'en' }], addLanguage() { throw new Error('locale "vi" is already registered') }, snapshot: { active: 'vi' } },
+  ]
+  for (const scenario of existing) {
+    const loaded = loadClient({ activeRecords() {} }, {
+      locale: { getSnapshot: () => scenario.snapshot, addLanguage: scenario.addLanguage },
+    })
+    assert.ok(loaded.slots.some(slot => slot.name === 'sidebar.panellist' && slot.id === 'agent-teams-console'))
+    assert.ok(loaded.slots.some(slot => slot.id === 'agent-teams-entry'))
+    loaded.dispose()
+  }
+})
+
+test('AgentTeams still registers Vietnamese when the host has only English', () => {
+  const added = []
+  const loaded = loadClient({ activeRecords() {} }, {
+    locale: {
+      getSnapshot: () => ({ active: 'en', locales: [{ id: 'en', label: 'English' }] }),
+      addLanguage: language => { added.push(language); return () => added.push('disposed') },
+    },
+  })
+  assert.equal(JSON.stringify(added), JSON.stringify([{ id: 'vi', label: 'Tiếng Việt', fallback: 'en' }]))
+  assert.ok(loaded.slots.some(slot => slot.id === 'agent-teams-entry'))
+  loaded.dispose()
+  assert.equal(JSON.stringify(added), JSON.stringify([{ id: 'vi', label: 'Tiếng Việt', fallback: 'en' }, 'disposed']))
 })
 
 test('legacy clients install one copy per stylesheet and dispose them with the plugin', () => {

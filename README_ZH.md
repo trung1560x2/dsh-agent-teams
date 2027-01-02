@@ -17,7 +17,7 @@
 
 ## Fork 构建：DSH `0.4.1-alpha.1` 与 AgentTeams v0.5.0 预发布版
 
-这是 `trung1560x2/dsh-agent-teams` 维护的 fork，已在 npm 发布为 [`@thanhtrung14j/dsh-agent-teams@0.5.0`](https://www.npmjs.com/package/@thanhtrung14j/dsh-agent-teams)。它面向 DSH `0.4.1-alpha.1`（预览版），保留上游功能并包含本 fork 的修复。上游版权与致谢属于 NanmiCoder 及贡献者；这个带作用域的包是本 fork，并非上游发布，本 fork 也不使用上游的 `@nanmicoder/*` 作用域发布。v0.5.0 包含已恢复的全局 **Teams** 侧边栏入口和 **AgentTeams** 输入框按钮、预览宿主兼容、经批准的团队生命周期与保留控制、紧凑的越南语优先仪表板、直接人工监督、共享工作区与报告、版本化模板、无界面 CLI 与持久自动化、区分估算与适配器所报实际值的用量报告、紧急控制与证据核验、SQLite WAL 与操作系统锁，以及需审批的 Git 流程。建议性检查不会静默执行硬性支出上限。行为与限制见 [FORK_NOTES.md](./FORK_NOTES.md) 与 [v0.5.0 发布说明](./release-notes/v0.5.0.md)，原始 GitHub 预发布记录见 [v0.5.0 发布证据](./docs/v0.5.0-publication-evidence.md)。
+这是 `trung1560x2/dsh-agent-teams` 维护的 fork，已在 npm 发布为 [`@thanhtrung14j/dsh-agent-teams@0.5.1`](https://www.npmjs.com/package/@thanhtrung14j/dsh-agent-teams)。它面向 DSH `0.4.1-alpha.1`（预览版），保留上游功能并包含本 fork 的修复。上游版权与致谢属于 NanmiCoder 及贡献者；这个带作用域的包是本 fork，并非上游发布，本 fork 也不使用上游的 `@nanmicoder/*` 作用域发布。v0.5.0 包含已恢复的全局 **Teams** 侧边栏入口和 **AgentTeams** 输入框按钮、预览宿主兼容、经批准的团队生命周期与保留控制、紧凑的越南语优先仪表板、直接人工监督、共享工作区与报告、版本化模板、无界面 CLI 与持久自动化、区分估算与适配器所报实际值的用量报告、紧急控制与证据核验、SQLite WAL 与操作系统锁，以及需审批的 Git 流程。建议性检查不会静默执行硬性支出上限。行为与限制见 [FORK_NOTES.md](./FORK_NOTES.md) 与 [v0.5.0 发布说明](./release-notes/v0.5.0.md)，原始 GitHub 预发布记录见 [v0.5.0 发布证据](./docs/v0.5.0-publication-evidence.md)。 版本 `0.5.1` 是客户端热修复：当其他配置插件已经注册 `vi` 时，它将复用现有的越南语宿主语言环境，而不是使插件激活失败。
 
 <a id="v041-可靠性更新"></a><a id="v042-可靠性更新"></a>
 
@@ -35,7 +35,7 @@
 
 ## 安装此 fork 构建
 
-**从 npm 安装：** `dsh plugin --profile <profile> add @thanhtrung14j/dsh-agent-teams@0.5.0`（将 `<profile>` 替换为目标 DSH 配置）。由于上游 npm 作用域属于 NanmiCoder，本包使用 fork 维护者的 npm 作用域。原始 [v0.5.0 GitHub 预发布版](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.5.0) 的归档仍是改名前构建的不可变历史资产，并非 npm 注册表产物。本 fork 面向 DSH `0.4.1-alpha.1`（预览版）；测试与限制见 [FORK_NOTES.md](./FORK_NOTES.md)、[v0.5.0 发布说明](./release-notes/v0.5.0.md)、[t23 发布证据](./docs/v0.5.0-publication-evidence.md) 与 [v0.4.2 验证证据](./docs/v0.4.2-verification-evidence.md)。
+**从 npm 安装：** `dsh plugin --profile <profile> add @thanhtrung14j/dsh-agent-teams@0.5.1`（将 `<profile>` 替换为目标 DSH 配置）。由于上游 npm 作用域属于 NanmiCoder，本包使用 fork 维护者的 npm 作用域。原始 [v0.5.0 GitHub 预发布版](https://github.com/trung1560x2/dsh-agent-teams/releases/tag/v0.5.0) 的归档仍是改名前构建的不可变历史资产，并非 npm 注册表产物。本 fork 面向 DSH `0.4.1-alpha.1`（预览版）；测试与限制见 [FORK_NOTES.md](./FORK_NOTES.md)、[v0.5.0 发布说明](./release-notes/v0.5.0.md)、[t23 发布证据](./docs/v0.5.0-publication-evidence.md) 与 [v0.4.2 验证证据](./docs/v0.4.2-verification-evidence.md)。
 
 ### 从源码或本地候选包构建
 

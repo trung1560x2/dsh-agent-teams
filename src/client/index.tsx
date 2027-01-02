@@ -85,6 +85,28 @@ function installLegacyStyles(ctx: ClientContext): void {
   }, 'agent-teams: legacy client styles')
 }
 
+/**
+ * Add Vietnamese to the host language picker without aborting the whole client
+ * when another profile plugin already registered it (for example a locale pack).
+ * An existing host locale is reused; only the duplicate registration is skipped.
+ */
+function registerVietnameseLanguage(locale: ClientContext['locale']): () => void {
+  if (typeof locale.addLanguage !== 'function') return () => {}
+  const snapshot = (locale as unknown as {
+    getSnapshot?: () => { locales?: ReadonlyArray<{ id?: unknown }> }
+  }).getSnapshot?.()
+  if (snapshot?.locales?.some(language => typeof language.id === 'string' && language.id.toLowerCase() === 'vi')) {
+    return () => {}
+  }
+  try {
+    return locale.addLanguage({ id: 'vi', label: 'Tiếng Việt', fallback: 'en' })
+  } catch (error) {
+    const message = typeof error === 'object' && error !== null && 'message' in error ? String(error.message) : ''
+    if (message === 'locale "vi" is already registered') return () => {}
+    throw error
+  }
+}
+
 /** Register conversation cards, the team workspace and the legacy overlay. */
 export function apply(ctx: ClientContext): void {
   installLegacyStyles(ctx)
@@ -101,9 +123,7 @@ export function apply(ctx: ClientContext): void {
     'agent-teams: vietnamese dictionary',
   )
   ctx.effect(
-    () => typeof ctx.locale.addLanguage === 'function'
-      ? ctx.locale.addLanguage({ id: 'vi', label: 'Tiếng Việt', fallback: 'en' })
-      : () => {},
+    () => registerVietnameseLanguage(ctx.locale),
     'agent-teams: vietnamese language',
   )
   const openMemberRequest = (parentId: SessionId, childId: SessionId): Promise<'subagent' | 'session' | 'cancelled' | 'failed'> => (
